@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>فوزان هيلز — دراسة الجدوى</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#795745">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فوزان هيلز">
+<link rel="apple-touch-icon" href="icons/icon-152.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mud:        #795745;
+    --mud-dark:   #4A3228;
+    --mud-light:  #9B7565;
+    --brown:      #DBC8BA;
+    --offwhite:   #FEFAF1;
+    --orange:     #CB3917;
+    --cream:      #F5EEE4;
+    --text:       #2C1A12;
+    --text-soft:  #6B5C54;
+    --s1:         #3A7D44;
+    --s1-bg:      #EAF5EC;
+    --s1-border:  #B8DFC0;
+    --s2:         #1A5E9B;
+    --s2-bg:      #E8F2FC;
+    --s2-border:  #B0D0EF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Tajawal', sans-serif; background: var(--offwhite); color: var(--text); min-height: 100vh; }
+
+  /* Header */
+  .header { background: var(--mud-dark); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(74,50,40,0.4); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 42px; height: 42px; background: var(--orange); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .logo-text { line-height: 1.2; }
+  .logo-en { font-size: 10px; color: var(--brown); letter-spacing: 2px; font-weight: 500; }
+  .logo-ar { font-size: 17px; color: white; font-weight: 800; }
+  .header-tag { background: rgba(203,57,23,0.2); border: 1px solid rgba(203,57,23,0.4); color: #F4A68A; font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+
+  .container { max-width: 520px; margin: 0 auto; padding: 20px 16px 110px; }
+
+  /* Cards */
+  .card { background: white; border-radius: 16px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(121,87,69,0.08); border: 1px solid rgba(219,200,186,0.5); }
+  .card-header { background: var(--mud); padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+  .card-header span { font-size: 18px; }
+  .card-header h2 { font-size: 14px; font-weight: 700; color: white; }
+  .card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Fields */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--text-soft); padding-right: 2px; }
+  .input-wrap { display: flex; align-items: center; background: var(--offwhite); border: 1.5px solid var(--brown); border-radius: 10px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+  .input-wrap:focus-within { border-color: var(--mud); box-shadow: 0 0 0 3px rgba(121,87,69,0.12); }
+  .input-wrap input, .input-wrap select { flex: 1; border: none; background: transparent; padding: 11px 14px; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); direction: rtl; outline: none; }
+  .input-unit { padding: 0 12px 0 4px; font-size: 11px; font-weight: 500; color: var(--mud-light); white-space: nowrap; }
+
+  /* Slider */
+  .slider-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .slider-top { display: flex; justify-content: space-between; align-items: center; }
+  .slider-val { font-size: 18px; font-weight: 800; color: var(--mud); }
+  input[type=range] { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: var(--brown); outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--mud); border: 3px solid white; box-shadow: 0 2px 8px rgba(121,87,69,0.4); cursor: pointer; }
+
+  /* Floors grid */
+  .floors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .floor-btn { background: var(--offwhite); border: 1.5px solid var(--brown); border-radius: 10px; padding: 10px 4px; font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 700; color: var(--text-soft); cursor: pointer; text-align: center; transition: all .15s ease; }
+  .floor-btn:hover { background: var(--cream); border-color: var(--mud-light); }
+  .floor-btn.active { background: var(--mud); border-color: var(--mud); color: white; box-shadow: 0 2px 8px rgba(121,87,69,0.35); }
+
+  /* Results */
+  .results-card { background: var(--mud-dark); border-radius: 16px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 4px 24px rgba(74,50,40,0.3); }
+  .results-header { padding: 14px 16px; border-bottom: 1px solid rgba(219,200,186,0.15); display: flex; align-items: center; gap: 8px; }
+  .results-header h2 { font-size: 14px; font-weight: 700; color: var(--brown); }
+  .net-profit-box { background: var(--orange); margin: 16px; border-radius: 12px; padding: 16px; text-align: center; }
+  .net-profit-label { font-size: 12px; color: rgba(255,255,255,0.8); font-weight: 500; margin-bottom: 4px; }
+  .net-profit-value { font-size: 26px; font-weight: 900; color: white; }
+  .net-profit-sub { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 16px; }
+  .result-item { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 12px; border: 1px solid rgba(219,200,186,0.1); }
+  .result-item .r-label { font-size: 10px; color: var(--brown); margin-bottom: 5px; opacity: 0.8; }
+  .result-item .r-value { font-size: 16px; font-weight: 800; color: white; }
+  .result-item .r-unit { font-size: 10px; color: var(--brown); opacity: 0.7; }
+  .result-item.highlight { background: rgba(203,57,23,0.2); border-color: rgba(203,57,23,0.3); }
+  .result-item.highlight .r-value { color: #F4A68A; }
+  .result-item.unit-highlight { background: rgba(121,87,69,0.25); border-color: rgba(121,87,69,0.4); }
+  .result-item.unit-highlight .r-value { color: #F0D5C0; }
+
+  /* Scenarios */
+  .scenario-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .scenario { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .scenario-head { padding: 10px 12px; display: flex; align-items: center; gap: 6px; }
+  .scenario-head .s-icon { font-size: 16px; }
+  .scenario-head .s-title { font-size: 11px; font-weight: 700; }
+  .scenario-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .s-row { display: flex; flex-direction: column; gap: 2px; }
+  .s-row .s-label { font-size: 10px; font-weight: 500; }
+  .s-row .s-val { font-size: 16px; font-weight: 800; }
+  .s-row .s-unit { font-size: 10px; opacity: 0.7; }
+  .s1 .scenario-head { background: var(--s1); }
+  .s1 .scenario-head .s-title { color: white; }
+  .s1 .scenario-body { background: var(--s1-bg); border: 1.5px solid var(--s1-border); border-top: none; border-radius: 0 0 14px 14px; }
+  .s1 .s-label { color: var(--s1); }
+  .s1 .s-val { color: var(--s1); }
+  .s2 .scenario-head { background: var(--s2); }
+  .s2 .scenario-head .s-title { color: white; }
+  .s2 .scenario-body { background: var(--s2-bg); border: 1.5px solid var(--s2-border); border-top: none; border-radius: 0 0 14px 14px; }
+  .s2 .s-label { color: var(--s2); }
+  .s2 .s-val { color: var(--s2); }
+
+  .comparison-banner { border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; font-weight: 600; text-align: center; border: 1.5px solid; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .comparison-banner.good { background: #EAF5EC; border-color: var(--s1-border); color: var(--s1); }
+  .comparison-banner.neutral { background: #FFF8E1; border-color: #FFD54F; color: #7A5800; }
+
+  /* Breakeven bar */
+  .be-card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 14px; border: 1px solid rgba(219,200,186,0.5); box-shadow: 0 2px 8px rgba(121,87,69,0.06); }
+  .be-title { font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 10px; }
+  .be-bar-wrap { position: relative; height: 32px; background: #f0e8e0; border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+  .be-bar-fill { height: 100%; background: linear-gradient(90deg, var(--mud), var(--orange)); border-radius: 8px; transition: width .6s cubic-bezier(.4,0,.2,1); display: flex; align-items: center; justify-content: flex-end; padding-left: 8px; }
+  .be-bar-label { font-size: 11px; font-weight: 700; color: white; white-space: nowrap; }
+  .be-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-soft); }
+  .be-info span { font-weight: 700; color: var(--text); }
+
+  .divider { height: 1px; background: var(--brown); margin: 4px 0; opacity: 0.4; }
+  .results-wrap { animation: fadeUp .4s ease forwards; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Sticky bar */
+  .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--brown); padding: 10px 12px; display: flex; gap: 8px; box-shadow: 0 -4px 20px rgba(121,87,69,0.12); z-index: 200; }
+  .btn-calc { flex: 1; background: var(--mud); color: white; border: none; border-radius: 12px; padding: 13px; font-family: 'Tajawal', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, transform .1s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-calc:active { transform: scale(0.97); }
+  .btn-calc:hover { background: var(--mud-light); }
+  .btn-reset { background: var(--cream); color: var(--text-soft); border: 1.5px solid var(--brown); border-radius: 12px; padding: 13px 14px; font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s; white-space: nowrap; }
+  .btn-pdf { background: #1a1a2e; color: white; border: none; border-radius: 12px; padding: 13px 14px; font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s; white-space: nowrap; display: none; }
+  .btn-pdf:hover { background: #2d2d4e; }
+
+  /* ── PDF print styles ── */
+  @media print {
+    body { background: white !important; }
+    .sticky-bar, .header { display: none !important; }
+    .container { padding: 0 10px !important; max-width: 100% !important; }
+    .card, .results-card, .be-card, .scenario, .comparison-banner { break-inside: avoid; box-shadow: none !important; }
+    .btn-pdf, .btn-calc, .btn-reset { display: none !important; }
+    .print-header { display: flex !important; }
+    @page { margin: 15mm; size: A4; }
+  }
+  .print-header {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 16px;
+    border-bottom: 2px solid var(--mud);
+    margin-bottom: 16px;
+  }
+  .print-header .ph-title { font-size: 18px; font-weight: 900; color: var(--mud-dark); }
+  .print-header .ph-sub { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+  .print-header .ph-logo { font-size: 11px; font-weight: 700; color: var(--mud); letter-spacing: 1px; text-align: left; }
+  .print-header .ph-date { font-size: 10px; color: var(--text-soft); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">🏗</div>
+      <div class="logo-text">
+        <div class="logo-en">FAWZAN HILLS</div>
+        <div class="logo-ar">دراسة الجدوى</div>
+      </div>
+    </div>
+    <div class="header-tag">نسخة سريعة</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Print header (shows only in PDF) -->
+  <div class="print-header" id="printHeader">
+    <div>
+      <div class="ph-title">دراسة جدوى سريعة</div>
+      <div class="ph-sub" id="ph_desc">—</div>
+    </div>
+    <div style="text-align:left">
+      <div class="ph-logo">FAWZAN HILLS | فوزان هيلز</div>
+      <div class="ph-date" id="ph_date">—</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: الأرض -->
+  <div class="card">
+    <div class="card-header"><span>🏠</span><h2>معلومات الأرض</h2></div>
+    <div class="card-body">
+      <div class="field">
+        <label>مساحة الأرض</label>
+        <div class="input-wrap">
+          <input type="number" id="area" value="500" min="0">
+          <span class="input-unit">م²</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>سعر متر الأرض</label>
+        <div class="input-wrap">
+          <input type="number" id="landPrice" value="2500" min="0">
+          <span class="input-unit">ريال/م²</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>عدد الأدوار</label>
+        <div class="floors-grid" id="floorsGrid"></div>
+        <input type="hidden" id="floors" value="4">
+      </div>
+      <div class="field">
+        <label>نسبة البناء من الأرض</label>
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label style="font-size:12px;font-weight:600;color:var(--text-soft)">نسبة المسطح</label>
+            <div class="slider-val"><span id="ratioVal">65</span>%</div>
+          </div>
+          <input type="range" id="buildRatio" min="30" max="100" value="65"
+            oninput="document.getElementById('ratioVal').textContent=toArabicNum(this.value)">
+        </div>
+      </div>
+      <div class="field">
+        <label>نوع المنتج</label>
+        <div class="input-wrap">
+          <select id="productType">
+            <option value="شقق">شقق</option>
+            <option value="أدوار">أدوار</option>
+            <option value="فلل">فلل</option>
+            <option value="تجاري">تجاري</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>متوسط مساحة الوحدة</label>
+        <div class="input-wrap">
+          <input type="number" id="unitArea" value="150" min="0">
+          <span class="input-unit">م²</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: التطوير -->
+  <div class="card">
+    <div class="card-header"><span>🔨</span><h2>تكاليف التطوير</h2></div>
+    <div class="card-body">
+      <div class="field">
+        <label>سعر متر التطوير (البناء)</label>
+        <div class="input-wrap">
+          <input type="number" id="devPrice" value="1800" min="0">
+          <span class="input-unit">ريال/م²</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>المصاريف الإدارية (% من تكلفة التطوير)</label>
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label style="font-size:12px;font-weight:600;color:var(--text-soft)">نسبة المصاريف</label>
+            <div class="slider-val"><span id="adminVal">5</span>%</div>
+          </div>
+          <input type="range" id="adminPct" min="0" max="20" value="5"
+            oninput="document.getElementById('adminVal').textContent=toArabicNum(this.value)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: البيع -->
+  <div class="card">
+    <div class="card-header"><span>💰</span><h2>الإيرادات والبيع</h2></div>
+    <div class="card-body">
+      <div class="field">
+        <label>سعر متر البيع</label>
+        <div class="input-wrap">
+          <input type="number" id="sellPrice" value="3500" min="0">
+          <span class="input-unit">ريال/م²</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: التمويل -->
+  <div class="card">
+    <div class="card-header"><span>🏦</span><h2>هيكل التمويل</h2></div>
+    <div class="card-body">
+      <div class="field">
+        <label>نسبة البيع على الخارطة (من الإيرادات)</label>
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label style="font-size:12px;font-weight:600;color:var(--text-soft)">الخارطة</label>
+            <div class="slider-val"><span id="offplanVal">40</span>%</div>
+          </div>
+          <input type="range" id="offplanPct" min="0" max="100" value="40"
+            oninput="document.getElementById('offplanVal').textContent=toArabicNum(this.value)">
+        </div>
+      </div>
+      <div class="field">
+        <label>مدة تنفيذ المشروع</label>
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label style="font-size:12px;font-weight:600;color:var(--text-soft)">المدة</label>
+            <div class="slider-val"><span id="monthsVal">18</span> شهر</div>
+          </div>
+          <input type="range" id="devMonths" min="3" max="60" value="18"
+            oninput="document.getElementById('monthsVal').textContent=toArabicNum(this.value)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: المطور -->
+  <div class="card">
+    <div class="card-header"><span>🤝</span><h2>نسبة المطور العقاري</h2></div>
+    <div class="card-body">
+      <div class="field">
+        <label>نسبة المطور من صافي الربح</label>
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label style="font-size:12px;font-weight:600;color:var(--text-soft)">النسبة</label>
+            <div class="slider-val"><span id="devPctVal">25</span>%</div>
+          </div>
+          <input type="range" id="devPct" min="0" max="50" value="25"
+            oninput="document.getElementById('devPctVal').textContent=toArabicNum(this.value)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultsWrap" style="display:none">
+
+    <div class="results-card results-wrap">
+      <div class="results-header"><span style="font-size:18px">📊</span><h2>ملخص النتائج</h2></div>
+      <div class="net-profit-box">
+        <div class="net-profit-label">صافي الربح (بعد نسبة المطور)</div>
+        <div class="net-profit-value" id="r_netProfit">—</div>
+        <div class="net-profit-sub" id="r_margin">—</div>
+      </div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="r-label">إجمالي الإيرادات</div>
+          <div class="r-value" id="r_totalRev">—</div>
+          <div class="r-unit">ريال</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">إجمالي التكاليف</div>
+          <div class="r-value" id="r_totalCost">—</div>
+          <div class="r-unit">ريال</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">مسطحات البناء</div>
+          <div class="r-value" id="r_buildArea">—</div>
+          <div class="r-unit">م²</div>
+        </div>
+        <div class="result-item highlight">
+          <div class="r-label">سعر التعادل للمتر</div>
+          <div class="r-value" id="r_breakeven">—</div>
+          <div class="r-unit">ريال/م²</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">إيرادات الخارطة</div>
+          <div class="r-value" id="r_offplanRev">—</div>
+          <div class="r-unit">ريال</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">تغطية الخارطة للتطوير</div>
+          <div class="r-value" id="r_coverage">—</div>
+          <div class="r-unit">%</div>
+        </div>
+        <!-- وحدات -->
+        <div class="result-item unit-highlight">
+          <div class="r-label">عدد الوحدات التقريبي</div>
+          <div class="r-value" id="r_unitCount">—</div>
+          <div class="r-unit">وحدة</div>
+        </div>
+        <div class="result-item unit-highlight">
+          <div class="r-label">متوسط سعر بيع الوحدة</div>
+          <div class="r-value" id="r_unitPrice">—</div>
+          <div class="r-unit">ريال</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenarios -->
+    <div class="scenario-wrap results-wrap">
+      <div class="scenario s1">
+        <div class="scenario-head"><span class="s-icon">🟢</span><span class="s-title">تمويل ذاتي كامل</span></div>
+        <div class="scenario-body">
+          <div class="s-row">
+            <div class="s-label">رأس المال الكامل</div>
+            <div class="s-val" id="s1_capital">—</div>
+            <div class="s-unit">ريال</div>
+          </div>
+          <div class="divider"></div>
+          <div class="s-row">
+            <div class="s-label">العائد (ROI)</div>
+            <div class="s-val" id="s1_roi">—</div>
+            <div class="s-unit">%</div>
+          </div>
+          <div class="s-row">
+            <div class="s-label">العائد السنوي</div>
+            <div class="s-val" id="s1_annual">—</div>
+            <div class="s-unit">% سنوياً</div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario s2">
+        <div class="scenario-head"><span class="s-icon">🔵</span><span class="s-title">الأرض ذاتي + خارطة</span></div>
+        <div class="scenario-body">
+          <div class="s-row">
+            <div class="s-label">رأس مالك الفعلي</div>
+            <div class="s-val" id="s2_capital">—</div>
+            <div class="s-unit">ريال</div>
+          </div>
+          <div class="divider"></div>
+          <div class="s-row">
+            <div class="s-label">العائد (ROI)</div>
+            <div class="s-val" id="s2_roi">—</div>
+            <div class="s-unit">%</div>
+          </div>
+          <div class="s-row">
+            <div class="s-label">العائد السنوي</div>
+            <div class="s-val" id="s2_annual">—</div>
+            <div class="s-unit">% سنوياً</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-banner good results-wrap" id="comparisonBanner">
+      <span id="comparisonIcon">✅</span>
+      <span id="comparisonText">—</span>
+    </div>
+
+    <div class="be-card results-wrap">
+      <div class="be-title">📏 هامش الأمان — سعر البيع مقابل التعادل</div>
+      <div class="be-bar-wrap">
+        <div class="be-bar-fill" id="beBarFill" style="width:0%">
+          <span class="be-bar-label" id="beBarLabel"></span>
+        </div>
+      </div>
+      <div class="be-info">
+        <span>تعادل: <span id="bi_be">—</span></span>
+        <span>بيع: <span id="bi_sell">—</span></span>
+        <span>هامش: <span id="bi_margin">—</span>%</span>
+      </div>
+    </div>
+
+  </div><!-- /results -->
+  <div style="height:10px"></div>
+</div>
+
+<!-- Sticky bar -->
+<div class="sticky-bar">
+  <button class="btn-reset" onclick="resetForm()">↺</button>
+  <button class="btn-pdf" id="btnPdf" onclick="exportPdf()">📄 PDF</button>
+  <button class="btn-calc" onclick="calculate()"><span>⚡</span> احسب الجدوى</button>
+</div>
+
+<script>
+// ── Arabic numerals ───────────────────────────────────────────────
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function toArabicNum(n) { return String(n); }
+function fmt(n, dec=0) {
+  if (!isFinite(n)) return '—';
+  const s = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  return (n < 0 ? '(' + s + ')' : s);
+}
+function fmtPct(n, dec=1) {
+  return fmt(n, dec) + '%';
+}
+
+// ── Floors grid ───────────────────────────────────────────────────
+const FLOOR_OPTIONS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
+const floorsGrid  = document.getElementById('floorsGrid');
+const floorsInput = document.getElementById('floors');
+
+FLOOR_OPTIONS.forEach(val => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'floor-btn' + (val === 4 ? ' active' : '');
+  const label = val % 1 === 0 ? toArabicNum(val) + ' د' : toArabicNum(val*10/10).replace('.5','٫٥') + ' د';
+  btn.textContent = toArabicNum(String(val)) + ' د';
+  btn.dataset.val = val;
+  btn.addEventListener('click', () => {
+    floorsGrid.querySelectorAll('.floor-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    floorsInput.value = val;
+  });
+  floorsGrid.appendChild(btn);
+});
+
+// ── Calculate ─────────────────────────────────────────────────────
+function calculate() {
+  const area       = +document.getElementById('area').value       || 0;
+  const landPrice  = +document.getElementById('landPrice').value  || 0;
+  const floors     = +document.getElementById('floors').value     || 1;
+  const buildRatio = +document.getElementById('buildRatio').value / 100;
+  const unitArea   = +document.getElementById('unitArea').value   || 1;
+  const devPrice   = +document.getElementById('devPrice').value   || 0;
+  const adminPct   = +document.getElementById('adminPct').value   / 100;
+  const sellPrice  = +document.getElementById('sellPrice').value  || 0;
+  const offplanPct = +document.getElementById('offplanPct').value / 100;
+  const devMonths  = +document.getElementById('devMonths').value  || 1;
+  const devPct     = +document.getElementById('devPct').value     / 100;
+  const product    = document.getElementById('productType').value;
+
+  const buildArea   = area * buildRatio * floors;
+  const landCost    = area * landPrice;
+  const devCost     = buildArea * devPrice;
+  const adminCost   = devCost * adminPct;
+  const totalDev    = devCost + adminCost;
+  const totalCost   = landCost + totalDev;
+  const totalRev    = buildArea * sellPrice;
+  const offplanRev  = totalRev * offplanPct;
+  const coverage    = totalDev > 0 ? offplanRev / totalDev : 0;
+  const grossProfit = totalRev - totalCost;
+  const devShare    = grossProfit > 0 ? grossProfit * devPct : 0;
+  const netProfit   = grossProfit - devShare;
+  const margin      = totalRev > 0 ? netProfit / totalRev : 0;
+  const breakeven   = buildArea > 0 ? totalCost / buildArea : 0;
+  const unitCount   = unitArea > 0 ? Math.floor(buildArea / unitArea) : 0;
+  const unitPrice   = unitArea * sellPrice;
+
+  // Scenarios
+  const s1Capital = totalCost;
+  const s1Roi     = s1Capital > 0 ? netProfit / s1Capital : 0;
+  const s1Annual  = devMonths > 0 ? s1Roi / (devMonths / 12) : 0;
+  const s2Capital = landCost + Math.max(0, totalDev - offplanRev);
+  const s2Roi     = s2Capital > 0 ? netProfit / s2Capital : 0;
+  const s2Annual  = devMonths > 0 ? s2Roi / (devMonths / 12) : 0;
+
+  // Fill
+  document.getElementById('r_netProfit').textContent  = fmt(netProfit) + ' ر';
+  document.getElementById('r_margin').textContent     = 'هامش الربح: ' + fmtPct(margin*100);
+  document.getElementById('r_totalRev').textContent   = fmt(totalRev);
+  document.getElementById('r_totalCost').textContent  = fmt(totalCost);
+  document.getElementById('r_buildArea').textContent  = fmt(buildArea);
+  document.getElementById('r_breakeven').textContent  = fmt(breakeven);
+  document.getElementById('r_offplanRev').textContent = fmt(offplanRev);
+  document.getElementById('r_coverage').textContent   = fmt(coverage*100, 1);
+  document.getElementById('r_unitCount').textContent  = fmt(unitCount);
+  document.getElementById('r_unitPrice').textContent  = fmt(unitPrice);
+
+  document.getElementById('s1_capital').textContent = fmt(s1Capital);
+  document.getElementById('s1_roi').textContent     = fmt(s1Roi*100, 1);
+  document.getElementById('s1_annual').textContent  = fmt(s1Annual*100, 1);
+  document.getElementById('s2_capital').textContent = fmt(s2Capital);
+  document.getElementById('s2_roi').textContent     = fmt(s2Roi*100, 1);
+  document.getElementById('s2_annual').textContent  = fmt(s2Annual*100, 1);
+
+  // Comparison
+  const banner = document.getElementById('comparisonBanner');
+  if (s2Roi > s1Roi + 0.01) {
+    banner.className = 'comparison-banner good results-wrap';
+    document.getElementById('comparisonIcon').textContent = '✅';
+    document.getElementById('comparisonText').textContent = 'السيناريو الثاني أفضل — الخارطة ترفع العائد على رأس مالك';
+  } else {
+    banner.className = 'comparison-banner neutral results-wrap';
+    document.getElementById('comparisonIcon').textContent = '⚠️';
+    document.getElementById('comparisonText').textContent = 'فرق العائد محدود — تغطية الخارطة منخفضة';
+  }
+
+  // Breakeven bar
+  const safetyPct    = breakeven > 0 ? Math.min(100, (breakeven / sellPrice) * 100) : 0;
+  const safetyMargin = sellPrice > 0 ? (sellPrice - breakeven) / sellPrice * 100 : 0;
+  document.getElementById('beBarFill').style.width   = safetyPct + '%';
+  document.getElementById('beBarLabel').textContent  = fmt(breakeven) + ' ر';
+  document.getElementById('bi_be').textContent       = fmt(breakeven);
+  document.getElementById('bi_sell').textContent     = fmt(sellPrice);
+  document.getElementById('bi_margin').textContent   = fmt(safetyMargin, 1);
+
+  // PDF print header
+  const now = new Date();
+  document.getElementById('ph_date').textContent =
+    now.toLocaleDateString('ar-SA', {year:'numeric', month:'long', day:'numeric'});
+  document.getElementById('ph_desc').textContent =
+    product + ' | ' + fmt(area) + ' م² | ' + fmt(floors) + ' أدوار | سعر بيع ' + fmt(sellPrice) + ' ر/م²';
+
+  // Show results + PDF button
+  const wrap = document.getElementById('resultsWrap');
+  wrap.style.display = 'block';
+  document.getElementById('btnPdf').style.display = 'block';
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Export PDF via jsPDF ──────────────────────────────────────────
+function exportPdf() {
+  const btn = document.getElementById('btnPdf');
+  btn.textContent = '⏳ جاري التصدير...';
+  btn.disabled = true;
+
+  // Load jsPDF dynamically
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  script.onload = () => buildPdf();
+  script.onerror = () => {
+    alert('تعذّر تحميل مكتبة PDF — تأكد من الاتصال بالإنترنت');
+    btn.textContent = '📄 PDF';
+    btn.disabled = false;
+  };
+  document.head.appendChild(script);
+}
+
+function buildPdf() {
+  const btn = document.getElementById('btnPdf');
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    // ── helpers ──────────────────────────────────────────────────
+    const W = 210, M = 14;          // page width, margin
+    const CW = W - M * 2;           // content width
+    const MUD  = [121, 87, 69];
+    const DARK = [74,  50, 40];
+    const ORAN = [203, 57, 23];
+    const S1   = [58, 125, 68];
+    const S2   = [26,  94,155];
+    const LGRAY= [245,238,228];
+    const WHITE= [255,255,255];
+
+    let y = 0;
+
+    function newPage() { doc.addPage(); y = 14; }
+    function checkPage(h) { if (y + h > 275) newPage(); }
+
+    // reverse Arabic text for jsPDF (LTR rendering)
+    function ar(text) {
+      // simple reverse words for RTL display in jsPDF
+      return text.split(' ').reverse().join(' ');
+    }
+
+    // filled rect
+    function rect(x, ry, w, h, color) {
+      doc.setFillColor(...color);
+      doc.rect(x, ry, w, h, 'F');
+    }
+
+    // text right-aligned
+    function textR(text, ry, color=[0,0,0], size=10, bold=false) {
+      doc.setTextColor(...color);
+      doc.setFontSize(size);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.text(String(text), W - M, ry, { align: 'right' });
+    }
+    function textL(text, ry, color=[0,0,0], size=10, bold=false) {
+      doc.setTextColor(...color);
+      doc.setFontSize(size);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.text(String(text), M, ry);
+    }
+    function textC(text, ry, color=[0,0,0], size=10, bold=false) {
+      doc.setTextColor(...color);
+      doc.setFontSize(size);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.text(String(text), W/2, ry, { align: 'center' });
+    }
+
+    // section header
+    function sectionHead(title, ry) {
+      rect(M, ry, CW, 8, MUD);
+      doc.setTextColor(...WHITE);
+      doc.setFontSize(11); doc.setFont('helvetica','bold');
+      doc.text(title, W - M - 2, ry + 5.5, { align:'right' });
+      return ry + 8;
+    }
+
+    // table row: label right, value left
+    function tableRow(label, value, ry, bg=LGRAY) {
+      rect(M, ry, CW, 7, bg);
+      doc.setDrawColor(219,200,186);
+      doc.rect(M, ry, CW, 7);
+      doc.setTextColor(44,26,18); doc.setFontSize(9); doc.setFont('helvetica','normal');
+      doc.text(label, W - M - 2, ry + 4.8, { align:'right' });
+      doc.setFont('helvetica','bold');
+      doc.text(String(value), M + 2, ry + 4.8);
+      return ry + 7;
+    }
+
+    function twoCol(l1,v1,l2,v2, ry, bg1=LGRAY, bg2=LGRAY) {
+      const hw = CW / 2 - 1;
+      rect(M,      ry, hw, 7, bg1);
+      rect(M+hw+2, ry, hw, 7, bg2);
+      doc.setDrawColor(219,200,186);
+      doc.rect(M,      ry, hw, 7);
+      doc.rect(M+hw+2, ry, hw, 7);
+      doc.setFontSize(8); doc.setFont('helvetica','normal');
+      doc.setTextColor(44,26,18);
+      doc.text(l1, M+hw-2,   ry+3,   { align:'right' });
+      doc.text(l2, W-M-2,    ry+3,   { align:'right' });
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(9);
+      doc.text(String(v1), M+2,    ry+5.5);
+      doc.text(String(v2), M+hw+4, ry+5.5);
+      return ry + 7;
+    }
+
+    // ── read values from page ─────────────────────────────────────
+    function val(id) { return document.getElementById(id).textContent; }
+    const product   = document.getElementById('productType').value;
+    const area      = document.getElementById('area').value;
+    const sellPrice = document.getElementById('sellPrice').value;
+    const floors    = document.getElementById('floors').value;
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB');
+
+    // ════════════════════════════════════════════════════
+    // PAGE 1
+    // ════════════════════════════════════════════════════
+
+    // Header bar
+    rect(0, 0, W, 22, DARK);
+    doc.setTextColor(...WHITE);
+    doc.setFontSize(16); doc.setFont('helvetica','bold');
+    doc.text('FAWZAN HILLS', M, 10);
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    doc.setTextColor(219,200,186);
+    doc.text('Quick Feasibility Study', M, 16);
+    doc.setFontSize(10); doc.setFont('helvetica','bold');
+    doc.setTextColor(...WHITE);
+    doc.text('دراسة الجدوى السريعة', W-M, 10, { align:'right' });
+    doc.setFontSize(8); doc.setFont('helvetica','normal');
+    doc.setTextColor(219,200,186);
+    doc.text(product + ' | ' + area + ' m² | ' + floors + ' floors', W-M, 16, { align:'right' });
+
+    // Orange date strip
+    rect(0, 22, W, 6, ORAN);
+    doc.setTextColor(...WHITE); doc.setFontSize(7); doc.setFont('helvetica','normal');
+    doc.text(dateStr, W-M, 26.5, { align:'right' });
+    doc.text('Confidential — Fawzan Hills', M, 26.5);
+
+    y = 34;
+
+    // ── Net Profit highlighted box ────────────────────────────────
+    rect(M, y, CW, 18, ORAN);
+    doc.setTextColor(...WHITE);
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    doc.text('Net Profit (after developer share)', W-M-2, y+5, { align:'right' });
+    doc.text('صافي الربح', M+2, y+5);
+    doc.setFontSize(18); doc.setFont('helvetica','bold');
+    doc.text(val('r_netProfit'), W/2, y+14, { align:'center' });
+    y += 20;
+
+    // ── Sub KPIs row ──────────────────────────────────────────────
+    const kpis = [
+      ['Gross Revenue', val('r_totalRev'), 'الإيرادات'],
+      ['Total Cost',    val('r_totalCost'),'التكاليف'],
+      ['Profit Margin', val('r_margin').replace('هامش الربح: ',''), 'الهامش'],
+    ];
+    const kw = CW / 3;
+    kpis.forEach((k, i) => {
+      const kx = M + i * kw;
+      const bg = i===2 ? [230,240,255] : LGRAY;
+      rect(kx, y, kw-1, 14, bg);
+      doc.setDrawColor(...MUD); doc.rect(kx, y, kw-1, 14);
+      doc.setTextColor(...DARK); doc.setFontSize(7); doc.setFont('helvetica','normal');
+      doc.text(k[0], kx + kw/2 - 0.5, y+4,  { align:'center' });
+      doc.text(k[2], kx + kw/2 - 0.5, y+7.5,{ align:'center' });
+      doc.setFontSize(10); doc.setFont('helvetica','bold');
+      doc.text(String(k[1]), kx + kw/2 - 0.5, y+13, { align:'center' });
+    });
+    y += 16;
+
+    // ── Land Info ─────────────────────────────────────────────────
+    y = sectionHead('Land Info  |  معلومات الأرض', y) + 1;
+    y = twoCol('Land Area / مساحة الأرض',   area+' m²',
+               'Land Price / سعر المتر', fmt(+document.getElementById('landPrice').value)+' SAR', y);
+    y = twoCol('Floors / الأدوار',           floors+' floors',
+               'Build Ratio / نسبة البناء',  document.getElementById('buildRatio').value+'%', y);
+    y = twoCol('Build Area / مسطح البناء',   val('r_buildArea')+' m²',
+               'Product / النوع',             product, y);
+    y = twoCol('Unit Area / متوسط الوحدة',   document.getElementById('unitArea').value+' m²',
+               'Unit Count / عدد الوحدات',   val('r_unitCount'), y);
+    y += 3;
+
+    // ── Development Costs ─────────────────────────────────────────
+    y = sectionHead('Development Costs  |  تكاليف التطوير', y) + 1;
+    y = twoCol('Dev Cost/m² / سعر التطوير',  document.getElementById('devPrice').value+' SAR',
+               'Admin % / الإداري',           document.getElementById('adminPct').value+'%', y);
+    y = twoCol('Dev Cost / تكلفة التطوير',    val('r_totalCost'),
+               'Land Cost / تكلفة الأرض',    fmt(+document.getElementById('area').value * +document.getElementById('landPrice').value), y);
+    y += 3;
+
+    // ── Revenue ───────────────────────────────────────────────────
+    y = sectionHead('Revenue & Sales  |  الإيرادات', y) + 1;
+    y = twoCol('Sell Price/m² / سعر البيع',  sellPrice+' SAR',
+               'Avg Unit Price / سعر الوحدة', val('r_unitPrice')+' SAR', y);
+    y = twoCol('Total Revenue / الإيرادات',   val('r_totalRev'),
+               'Breakeven/m² / سعر التعادل',  val('r_breakeven')+' SAR', y);
+    y += 3;
+
+    // ── Finance ───────────────────────────────────────────────────
+    y = sectionHead('Financing  |  هيكل التمويل', y) + 1;
+    y = twoCol('Off-plan % / الخارطة',        document.getElementById('offplanPct').value+'%',
+               'Duration / المدة',             document.getElementById('devMonths').value+' months', y);
+    y = twoCol('Off-plan Revenue / الخارطة',  val('r_offplanRev'),
+               'Coverage / التغطية',           val('r_coverage')+'%', y);
+    y += 3;
+
+    // ── Developer Share ───────────────────────────────────────────
+    y = sectionHead('Developer Share  |  نسبة المطور', y) + 1;
+    y = twoCol('Developer % / النسبة', document.getElementById('devPct').value+'%',
+               'Developer Share / النصيب', '—', y);
+    y += 4;
+
+    // ── Scenarios ─────────────────────────────────────────────────
+    checkPage(38);
+    y = sectionHead('ROI Scenarios  |  مقارنة السيناريوين', y) + 2;
+
+    const sw = CW/2 - 1;
+    // S1 header
+    rect(M,      y, sw, 7, S1);
+    rect(M+sw+2, y, sw, 7, S2);
+    doc.setTextColor(...WHITE); doc.setFontSize(9); doc.setFont('helvetica','bold');
+    doc.text('Full Self-Finance', M+sw/2,    y+5, { align:'center' });
+    doc.text('Land Self + Off-plan', M+sw+2+sw/2, y+5, { align:'center' });
+    y += 7;
+
+    function scenarioCell(x, w, label, value, bg, color) {
+      rect(x, y, w, 6, bg);
+      doc.setDrawColor(200,220,200);
+      doc.rect(x, y, w, 6);
+      doc.setTextColor(...color); doc.setFontSize(7.5); doc.setFont('helvetica','normal');
+      doc.text(label, x+w-2, y+3, { align:'right' });
+      doc.setFont('helvetica','bold'); doc.setFontSize(9);
+      doc.text(String(value), x+2, y+5);
+    }
+
+    const s1bg=[234,245,236], s2bg=[232,242,252];
+    const rows = [
+      ['Capital / رأس المال', val('s1_capital'), val('s2_capital')],
+      ['ROI / العائد',         val('s1_roi')+'%', val('s2_roi')+'%'],
+      ['Annual / سنوي',       val('s1_annual')+'%', val('s2_annual')+'%'],
+    ];
+    rows.forEach(r => {
+      scenarioCell(M,      sw, r[0], r[1], s1bg, S1);
+      scenarioCell(M+sw+2, sw, r[0], r[2], s2bg, S2);
+      y += 6;
+    });
+
+    // comparison text
+    y += 2;
+    rect(M, y, CW, 8, [255,252,230]);
+    doc.setDrawColor(255,213,79); doc.rect(M, y, CW, 8);
+    doc.setTextColor(80,60,0); doc.setFontSize(8.5); doc.setFont('helvetica','bold');
+    doc.text(document.getElementById('comparisonText').textContent, W/2, y+5.5, { align:'center' });
+    y += 10;
+
+    // ── Footer ────────────────────────────────────────────────────
+    doc.setDrawColor(...MUD); doc.setLineWidth(0.5);
+    doc.line(M, 285, W-M, 285);
+    doc.setTextColor(...MUD); doc.setFontSize(7.5); doc.setFont('helvetica','normal');
+    doc.text('FAWZAN HILLS  |  فوزان هيلز', M, 290);
+    doc.text('Confidential — Quick Feasibility Study — ' + dateStr, W-M, 290, { align:'right' });
+
+    doc.save('فوزان-هيلز-دراسة-الجدوى-' + dateStr.replace(/\//g,'-') + '.pdf');
+  } catch(e) {
+    alert('خطأ في إنشاء PDF: ' + e.message);
+  } finally {
+    const btn = document.getElementById('btnPdf');
+    btn.textContent = '📄 PDF';
+    btn.disabled = false;
+  }
+}
+
+// ── Reset ─────────────────────────────────────────────────────────
+function resetForm() {
+  document.getElementById('area').value       = 500;
+  document.getElementById('landPrice').value  = 2500;
+  document.getElementById('unitArea').value   = 150;
+  floorsInput.value = 4;
+  floorsGrid.querySelectorAll('.floor-btn').forEach(b => {
+    b.classList.toggle('active', +b.dataset.val === 4);
+  });
+  document.getElementById('buildRatio').value = 65;
+  document.getElementById('ratioVal').textContent = toArabicNum(65);
+  document.getElementById('devPrice').value   = 1800;
+  document.getElementById('adminPct').value   = 5;
+  document.getElementById('adminVal').textContent = toArabicNum(5);
+  document.getElementById('sellPrice').value  = 3500;
+  document.getElementById('offplanPct').value = 40;
+  document.getElementById('offplanVal').textContent = toArabicNum(40);
+  document.getElementById('devMonths').value  = 18;
+  document.getElementById('monthsVal').textContent = toArabicNum(18);
+  document.getElementById('devPct').value     = 25;
+  document.getElementById('devPctVal').textContent = toArabicNum(25);
+  document.getElementById('resultsWrap').style.display = 'none';
+  document.getElementById('btnPdf').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+<!-- PWA Install Banner -->
+<div id="installBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:999;
+  background:#4A3228;padding:10px 16px;display:none;align-items:center;gap:10px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.3);">
+  <img src="icons/icon-72.png" style="width:36px;height:36px;border-radius:8px;flex-shrink:0">
+  <div style="flex:1;font-family:Tajawal,sans-serif;color:white;">
+    <div style="font-size:12px;font-weight:700;">ثبّت التطبيق على جوالك</div>
+    <div style="font-size:10px;opacity:0.8;">يشتغل بدون إنترنت بعد التثبيت</div>
+  </div>
+  <button id="btnInstall" style="background:#CB3917;color:white;border:none;border-radius:8px;
+    padding:7px 14px;font-family:Tajawal,sans-serif;font-size:12px;font-weight:700;cursor:pointer;">
+    تثبيت
+  </button>
+  <button onclick="document.getElementById('installBanner').style.display='none'"
+    style="background:transparent;border:none;color:rgba(255,255,255,0.6);font-size:18px;cursor:pointer;padding:0 4px;">✕</button>
+</div>
+
+<script>
+// ── Service Worker ────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
+// ── Install prompt ────────────────────────────────────────────────
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById('installBanner');
+  banner.style.display = 'flex';
+  // push content down
+  document.querySelector('.header').style.marginTop = '56px';
+});
+
+document.getElementById('btnInstall').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').style.display = 'none';
+  document.querySelector('.header').style.marginTop = '0';
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').style.display = 'none';
+});
+</script>
+</body>
+</html>
